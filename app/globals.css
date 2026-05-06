@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Satoshi";
+  --font-inter: "Inter";
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(251, 113, 133, 0.18), transparent 28rem),
+    radial-gradient(circle at 86% 8%, rgba(244, 63, 94, 0.14), transparent 26rem),
+    linear-gradient(135deg, #0b1220 0%, #111827 48%, #0f172a 100%);
+  color: #f8fafc;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+body::before {
+  pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(251, 113, 133, 0.35);
+  color: #f8fafc;
+}
+
+.glass {
+  border: 1px solid rgba(203, 213, 225, 0.14);
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.13), rgba(15, 23, 42, 0.58));
+  box-shadow: 0 24px 80px rgba(2, 8, 23, 0.38);
+  backdrop-filter: blur(24px);
+}
+
+.luxury-border {
+  position: relative;
+}
+
+.luxury-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.32), rgba(251, 113, 133, 0.3), rgba(244, 63, 94, 0.18), transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #f8fafc, #fecdd3 34%, #fb7185 70%, #f8fafc);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-padding {
+  padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+.masked-bottom {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
