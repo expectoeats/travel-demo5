@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteEffects } from "@/components/site/site-effects";
+import ReferralBanner from "@/components/ReferralBanner";
 
 export const metadata: Metadata = {
   title: "Expecto | Premium Travel, Expecto Away",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans antialiased">
         <SiteEffects />
         {children}
+              <ReferralBanner />
       </body>
     </html>
   );
